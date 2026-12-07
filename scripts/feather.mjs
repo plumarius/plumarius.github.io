@@ -27,7 +27,8 @@ function feather(o) {
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const f = (n) => +n.toFixed(1);
   const paths = [];
-  const add = (cls, d, width, opacity) => paths.push({ cls, d, width, opacity });
+  // t: where the path starts on the shaft (0 at the base, 1 at the tip).
+  const add = (cls, d, width, opacity, t) => paths.push({ cls, d, width, opacity, t });
 
   // Barbs: long in the middle, short at the tip, pointing toward the tip.
   for (let t = start; t < 0.985; t += step) {
@@ -46,7 +47,7 @@ function feather(o) {
       const ex = x + dx * len, ey = y + dy * len;
       const cx = x + dx * len * 0.5 + tx * 10, cy = y + dy * len * 0.5 + ty * 10;
       const downy = t < start + 0.12;
-      add("b", `M${f(x)} ${f(y)}Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`, downy ? 0.8 * w : w, downy ? 0.35 : 0.8);
+      add("b", `M${f(x)} ${f(y)}Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`, downy ? 0.8 * w : w, downy ? 0.35 : 0.8, t);
     }
   }
   // Soft down at the base.
@@ -56,16 +57,19 @@ function feather(o) {
     const ang = -Math.PI / 2 + (rand() - 0.5) * 2.6;
     const len = 30 + rand() * 45;
     const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len * 0.6 - 10;
-    add("d", `M${f(x)} ${f(y)}Q${f(x + (rand() - 0.5) * 40)} ${f(y - 25)} ${f(ex)} ${f(ey)}`, 0.7 * w, 0.3);
+    add("d", `M${f(x)} ${f(y)}Q${f(x + (rand() - 0.5) * 40)} ${f(y - 25)} ${f(ex)} ${f(ey)}`, 0.7 * w, 0.3, t);
   }
   // The shaft goes last, so it sits on top.
   add("s", `M${p0[0]} ${p0[1]}Q${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`, o.shaftWidth ?? 3, 1);
   return paths;
 }
 
-const toSvg = (paths, indent) =>
+// withT: also write data-t, which the page's breeze uses to keep each barb
+// on the bending shaft. The standalone SVGs leave it out.
+const toSvg = (paths, indent, withT = false) =>
   paths.map((p) => `${indent}<path class="${p.cls}" d="${p.d}" stroke-width="${p.width}"` +
-    (p.opacity === 1 ? "" : ` stroke-opacity="${p.opacity}"`) + "/>").join("\n");
+    (p.opacity === 1 ? "" : ` stroke-opacity="${p.opacity}"`) +
+    (withT && p.t !== undefined ? ` data-t="${p.t.toFixed(4)}"` : "") + "/>").join("\n");
 
 const shape = { p0: [120, 620], p1: [150, 260], p2: [330, 30], seed: 7 };
 
@@ -74,7 +78,7 @@ const page = readFileSync("index.html", "utf8");
 const marked = /<!-- feather:start -->[\s\S]*?<!-- feather:end -->/;
 if (!marked.test(page)) throw new Error("index.html has no feather markers");
 writeFileSync("index.html", page.replace(marked, () =>
-  `<!-- feather:start -->\n${toSvg(feather(shape), "      ")}\n      <!-- feather:end -->`));
+  `<!-- feather:start -->\n${toSvg(feather(shape), "      ", true)}\n      <!-- feather:end -->`));
 
 // 2. A standalone feather for the avatar and social images.
 const standalone = (paths, viewBox, color) =>
