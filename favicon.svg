@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 20 560 560" fill="none" stroke="#24304a" stroke-linecap="round">
+  <style>@media (prefers-color-scheme: dark) { svg { stroke: #c9d3ea; } }</style>
+  <g transform="rotate(22 225 325)">
+    <path class="b" d="M129.4 535.5Q141 514.7 149.9 513.8" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M129.4 535.5Q124.9 514.4 117.6 513.1" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M132.9 511.5Q153.6 482.2 171.2 472.6" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M132.9 511.5Q125.3 483.5 114.7 475.3" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M136.8 487.9Q164.3 452.7 188.4 437.1" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M136.8 487.9Q126.1 452.3 112 436.3" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M141.1 464.6Q175.2 424.2 205.5 403.4" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M141.1 464.6Q129.3 425 113.7 405" stroke-width="8.8" stroke-opacity="0.35"/>
+    <path class="b" d="M145.7 441.6Q184.9 397.9 219.9 373.7" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M145.7 441.6Q131.7 395.1 113.6 368.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M150.8 418.9Q196.9 370.5 238.4 341.5" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M150.8 418.9Q137.5 371.9 119.8 344.4" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M156.1 396.6Q207.2 345.5 253.5 313.9" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M156.1 396.6Q140.7 341.6 120.5 306.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M161.9 374.5Q217.4 321.7 267.6 288.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M161.9 374.5Q147.2 318.4 127.4 281.7" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M168 352.8Q226.7 299.3 279.7 265.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M168 352.8Q154.3 296 135 258.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M174.5 331.4Q232.2 280.6 284 248.8" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M174.5 331.4Q158.8 264.7 137 217.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M181.3 310.3Q244.8 257.3 302 223.2" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M181.3 310.3Q169.2 250.7 150.7 210" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M188.6 289.6Q252.2 238.5 309.1 206.2" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M188.6 289.6Q176.4 225.2 157.4 179.6" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M196.1 269.1Q265 216.6 326.7 182.8" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M196.1 269.1Q185.4 204.9 167.5 159.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M204.1 249Q270.8 200 330 169.5" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M204.1 249Q194.4 183.4 177.2 136.2" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M212.4 229.2Q276.1 184.1 331.8 157.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M212.4 229.2Q204.7 165.9 189.1 121" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M221.1 209.7Q283.2 167.5 336.9 143.4" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M221.1 209.7Q214.6 145.4 199.8 99.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M230.2 190.5Q296.9 147.7 354.8 122.8" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M230.2 190.5Q225.1 126 211.3 79.5" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M239.6 171.7Q300.9 133.6 353.1 113.2" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M239.6 171.7Q236.9 113.4 225.1 73" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M249.4 153.1Q310.4 117 361.9 98.4" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M249.4 153.1Q248.2 96.6 237.5 57.7" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M259.5 134.9Q313.2 103.9 356.8 90.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M259.5 134.9Q260.4 85.6 251.3 53.7" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M270.1 117Q320.5 89 360.5 78" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M270.1 117Q272.5 73.9 264.7 47.9" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M281 99.4Q320.4 77.2 349.2 71.9" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M281 99.4Q284.7 61.1 277.7 39.7" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M292.2 82.2Q330.8 61.4 358.2 57.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M292.2 82.2Q297 47.4 290.6 29.3" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M303.8 65.2Q331.7 49.3 348 49.8" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M303.8 65.2Q309.5 39.5 303.6 30.1" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M315.8 48.6Q335.3 36.2 342.9 39.9" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="b" d="M315.8 48.6Q322 29.2 316.2 25.9" stroke-width="11" stroke-opacity="0.8"/>
+    <path class="s" d="M120 620Q150 260 330 30" stroke-width="24"/>
+  </g>
+</svg>
