@@ -63,6 +63,15 @@
   }
   .art { display: flex; flex-direction: column; align-items: center; }
   .art svg { width: 100%; max-width: 30rem; height: auto; color: var(--ink); }
+  /* On a wide screen, the feather and the line under it also fit the window
+     height. The feather is 400 x 640, so its width is 0.625 of its height;
+     6rem leaves room for the page padding and the line. */
+  @media (min-width: 52.01rem) {
+    .art svg {
+      max-width: min(30rem, calc((100vh - 6rem) * 0.625));
+      max-width: min(30rem, calc((100svh - 6rem) * 0.625));
+    }
+  }
   .plotlog {
     font: 400 .78rem/1.4 var(--mono);
     color: var(--muted);
