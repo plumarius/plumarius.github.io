@@ -445,25 +445,33 @@
     const paths = [svg.querySelector(".s"), ...svg.querySelectorAll(".b"), ...svg.querySelectorAll(".d")];
     const total = paths.length;
     const done = () => { log.textContent = `penna anseris · ${total} strokes`; };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !Element.prototype.animate) return done(); // no Web Animations API
 
     const step = 5, lead = 300;
-    paths.forEach((p, i) => {
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = len;
-      p.style.strokeDashoffset = len;
-      p.style.transition = i === 0
-        ? "stroke-dashoffset 900ms ease-out"
-        : `stroke-dashoffset 350ms ease-out ${lead + i * step}ms`;
+    // Each path is one dash as long as the path. Moving the dash from fully
+    // out of view (offset = length) to 0 draws the line. The animation names
+    // its start and end values, so it does not depend on when the browser
+    // first computes styles (a CSS transition here was skipped in Firefox).
+    // The gap is a little longer than the dash, and the start offset a little
+    // past the length, so no dash touches the ends of a hidden line. With
+    // round caps, a dash that touches an end would show as a small dot.
+    const lens = paths.map((p) => p.getTotalLength()); // all reads before any write
+    const delays = paths.map((p, i) => (i ? lead + i * step : 0));
+    const anims = paths.map((p, i) => {
+      p.style.strokeDasharray = `${lens[i]}px ${lens[i] + 2}px`;
+      return p.animate(
+        [{ strokeDashoffset: `${lens[i] + 1}px` }, { strokeDashoffset: "0px" }],
+        { duration: i ? 350 : 900, delay: delays[i], easing: "ease-out", fill: "backwards" }
+      );
     });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      paths.forEach((p) => { p.style.strokeDashoffset = 0; });
-    }));
 
-    const t0 = performance.now();
-    const tick = (now) => {
-      const n = Math.max(0, Math.min(total, Math.floor((now - t0 - lead) / step)));
-      if (n === total) return done();
+    // A stroke counts once its own delay has passed. The delays only grow,
+    // so the count only moves forward.
+    let n = 0;
+    const tick = () => {
+      if (anims.every((a) => a.playState === "finished")) return done();
+      while (n < total && anims[n].currentTime > delays[n]) n++;
       log.innerHTML = `plotting stroke ${n} / ${total}<span class="cur">_</span>`;
       requestAnimationFrame(tick);
     };
