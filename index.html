@@ -63,6 +63,12 @@
   }
   .art { display: flex; flex-direction: column; align-items: center; }
   .art svg { width: 100%; max-width: 30rem; height: auto; color: var(--ink); overflow: visible; }
+  /* The feather is gold in light mode and ember in dark mode. The paths
+     take their stroke from the svg. */
+  #feather { stroke: url(#gold); }
+  @media (prefers-color-scheme: dark) {
+    #feather { stroke: url(#ember); }
+  }
   /* On a wide screen, the feather and the line under it also fit the window
      height. The feather is 400 x 640, so its width is 0.625 of its height;
      6rem leaves room for the page padding and the line. */
@@ -119,6 +125,24 @@
 <div class="wrap">
   <div class="art">
     <svg id="feather" viewBox="0 0 400 640" fill="none" stroke="currentColor" stroke-linecap="round" role="img" aria-label="A goose feather, drawn in fine lines">
+      <defs>
+        <!-- Gold: bands of light and dark across the feather, like light on
+             metal. The breeze slides it a little, so the shine moves. -->
+        <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="40" y1="80" x2="380" y2="600">
+          <stop offset="0" stop-color="#4f380a"/>
+          <stop offset="0.3" stop-color="#8f6614"/>
+          <stop offset="0.46" stop-color="#d2a63a"/>
+          <stop offset="0.6" stop-color="#a87c14"/>
+          <stop offset="0.8" stop-color="#5c420e"/>
+          <stop offset="1" stop-color="#96742a"/>
+        </linearGradient>
+        <!-- Ember: from the base of the quill to the tip. -->
+        <linearGradient id="ember" gradientUnits="userSpaceOnUse" x1="120" y1="620" x2="330" y2="30">
+          <stop offset="0" stop-color="#d9502e"/>
+          <stop offset="0.55" stop-color="#f0823a"/>
+          <stop offset="1" stop-color="#ffc15c"/>
+        </linearGradient>
+      </defs>
       <!-- feather:start -->
       <path class="b" d="M129.4 535.5Q141 514.7 149.9 513.8" stroke-width="0.8" stroke-opacity="0.35" data-t="0.1200"/>
       <path class="b" d="M129.4 535.5Q124.9 514.4 117.6 513.1" stroke-width="0.8" stroke-opacity="0.35" data-t="0.1200"/>
@@ -521,6 +545,9 @@
       const length = Math.hypot(shaft.pts[2][0] - base[0], shaft.pts[2][1] - base[1]);
       const reach = ([x, y]) => Math.min(1, Math.hypot(x - base[0], y - base[1]) / length);
       for (const s of barbs) s.h = reach(s.pts[0]);
+      const gold = document.getElementById("gold");
+      const [ax, ay] = [gold.x2.baseVal.value - gold.x1.baseVal.value, gold.y2.baseVal.value - gold.y1.baseVal.value];
+      const shineX = ax / Math.hypot(ax, ay), shineY = ay / Math.hypot(ax, ay); // the gold's axis, length 1
       const draw = (p, pts) => {
         const f = pts.flat().map((x) => x.toFixed(1));
         p.setAttribute("d", `M${f[0]} ${f[1]}Q${f[2]} ${f[3]} ${f[4]} ${f[5]}`);
@@ -544,12 +571,15 @@
         bend += speed * dt;
         if (Math.abs(air) < 1e-3 && Math.abs(wind) < 1e-3 && Math.abs(bend) < 2e-4 && Math.abs(speed) < 2e-3) {
           for (const s of shapes) s.p.setAttribute("d", s.d); // back to the exact plotted feather
+          gold.removeAttribute("gradientTransform");
           air = wind = bend = speed = 0;
           running = false;
           return;
         }
         const spine = shaft.pts.map((q) => turn(q, base, bend * reach(q) ** 2));
         draw(shaft.p, spine);
+        // The gold's bands slide along their axis, up to about 70 units.
+        gold.setAttribute("gradientTransform", `translate(${(bend * 1400 * shineX).toFixed(1)} ${(bend * 1400 * shineY).toFixed(1)})`);
         const flutter = 0.05 * Math.min(1, Math.abs(wind) * 2);
         for (const { p, pts: [a, b, c], u, h } of barbs) {
           const angle = bend * h * h, ripple = flutter * h * Math.sin(t * 4 - h * 9);
