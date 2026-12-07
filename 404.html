@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - plumarius</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
+<!-- GitHub Pages serves this page for any missing path, so every link here
+     starts at the root. -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Instrument Serif";
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/instrument-serif-latin.woff2) format("woff2");
+  }
+  @font-face {
+    font-family: "Sometype Mono";
+    font-weight: 400 500;
+    font-display: swap;
+    src: url(/fonts/sometype-mono-latin.woff2) format("woff2");
+  }
+  :root {
+    --bg: #f3f1ec;
+    --fg: #1d2230;
+    --muted: #5f6677;
+    --accent: #a94b23;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151d;
+      --fg: #e9e6df;
+      --muted: #9aa0b0;
+      --accent: #f08a5d;
+    }
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 32rem; }
+  h1 { font: 400 clamp(3rem, 10vw, 5rem)/1 "Instrument Serif", Georgia, serif; margin: 0; }
+  .gloss { font: 400 .9rem/1.4 "Sometype Mono", ui-monospace, Menlo, monospace; color: var(--muted); margin: .9rem 0 1.5rem; }
+  .gloss span { color: var(--accent); }
+  a { color: var(--accent); text-underline-offset: 3px; font: 500 .9rem "Sometype Mono", ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blown away</h1>
+  <p class="gloss">404 <span>/</span> page not found</p>
+  <p>There is no page here. Maybe the wind took it, or the link was wrong.</p>
+  <p><a href="/">back to plumarius -&gt;</a></p>
+</main>
+</body>
+</html>
